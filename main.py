@@ -45,8 +45,12 @@ def why_invalid(excuse: str) -> str | None:
 
 
 def entry_path() -> Path:
-    """Where the grader expects the excuse, from the environment or default."""
-    base = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    """Where the grader expects the excuse, from the environment or default.
+
+    An empty MAKEFUN_OUTPUT_DIR (set but blank) falls back to /output
+    instead of resolving to the current directory.
+    """
+    base = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     return base / "entry.txt"
 
 
